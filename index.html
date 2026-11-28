@@ -11,6 +11,8 @@
     <meta name="description" content="عيادات أوسارا للأمراض الجلدية وطب العيون في أبو نصير، عمان (خدمة شفا بدران، الجبيهة، وعين الباشا). د. أسامة الوريكات — جلدية وتناسلية وليزر. د. سارة أبو طوق — عيون. احجز موعدك فوراً عبر واتساب.">
     <meta name="keywords" content="دكتور جلدية ابو نصير, عيادة جلدية شفا بدران, دكتور جلدية الجبيهة, دكتور جلدية عين الباشا, دكتور عيون ابو نصير, عيادة أوسارا, OSara Clinics, دكتور أسامة الوريكات, دكتورة سارة أبو طوق, dermatologist amman, cildiye uzmanı amman, ürdün de dermatolog, türkçe bilen دكتور جلدية, بوتوكس ابو نصير, فيلر عمان, علاج البهاق عمان">
     <link rel="canonical" href="https://osaraclinics.com/">
+    <link rel="preload" as="image" href="/assets/hero-bg-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/hero-bg.webp" media="(min-width: 769px)" fetchpriority="high">
     <meta property="og:type" content="website">
     <meta property="og:title" content="عيادات أوسارا — جلدية وعيون في أبو نصير، عمّان">
     <meta property="og:description" content="عيادات أوسارا للأمراض الجلدية وطب العيون في أبو نصير، عمّان.">
@@ -464,7 +466,7 @@
             right: 0;
             bottom: 0;
             left: 0;
-            background-image: url('assets/hero_bg.png');
+            background-image: url('/assets/hero-bg.webp');
             background-size: cover;
             background-position: center;
             opacity: 0.08;
@@ -1515,6 +1517,46 @@
         }
 
         @media (max-width: 768px) {
+            /* Keep clinic details and booking before the decorative artwork on phones. */
+            .hero {
+                padding: 32px 0 40px;
+            }
+            .hero::before {
+                background-image: url('/assets/hero-bg-mobile.webp');
+            }
+            .hero .container {
+                gap: 24px;
+            }
+            .hero-content {
+                gap: 12px;
+            }
+            .hero-badge {
+                align-self: center;
+            }
+            .hero-tagline {
+                margin-top: 0;
+                padding: 10px 0;
+                font-size: 1.05rem;
+            }
+            .hero-tagline-en {
+                margin-top: 0;
+                font-size: .95rem;
+            }
+            .hero-cta {
+                margin-top: 8px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero-cta .btn {
+                min-height: 48px;
+            }
+            .hero-image-wrapper {
+                order: 0;
+            }
+            .hero-frame {
+                max-width: 160px;
+                height: 160px;
+            }
             html {
                 scroll-padding-top: 70px;
             }
@@ -1723,6 +1765,7 @@
     </header>
 
     <!-- HERO SECTION -->
+    <main id="main-content">
     <section class="hero" id="hero">
         <div class="container">
             <div class="hero-content">
@@ -1746,7 +1789,7 @@
                 </div>
             </div>
             
-            <div class="hero-image-wrapper">
+            <div class="hero-image-wrapper" aria-hidden="true">
                 <div class="hero-frame">
                     <div class="hero-frame-inner">
                         <svg class="hero-illustration" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2371,6 +2414,7 @@
                     <p class="card-desc-ar">الفحص الدوري للعيون ضروري للحفاظ على صحة البصر والكشف المبكر عن أمراض العيون قبل تطورها. الدكتورة سارة أبو طوق، طبيبة العيون في عيادة أوسارا بأبو نصير عمان، تقدم فحوصات شاملة للعيون لجميع الأعمار بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Regular eye examinations are essential for maintaining vision health and early detection of eye conditions before they progress. Dr. Sara Abu Touq, ophthalmologist at OSara Clinics, Abu Nusair, Amman, offers comprehensive eye exams for all ages by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/ophthalmology" class="card-inline-link">خدمات وفحوص العيون | Eye examination services</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9%20%D8%B3%D8%A7%D8%B1%D8%A9%20%7C%20Eye%20Exam" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2391,6 +2435,7 @@
                     <p class="card-desc-ar">جفاف العيون من أكثر مشاكل العيون شيوعاً ويسبب حرقة وتهيجاً مستمراً يؤثر على جودة الحياة. يحتاج التشخيص الدقيق لتحديد السبب واختيار العلاج الأمثل. الدكتورة سارة أبو طوق في عيادة أوسارا بأبو نصير عمان تقدم تشخيص وعلاج جفاف العيون بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Dry eye syndrome is one of the most common eye conditions, causing persistent burning and irritation that affects quality of life. Accurate diagnosis determines the optimal treatment. Dr. Sara Abu Touq at OSara Clinics, Abu Nusair, Amman offers dry eye diagnosis and treatment by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/dry-eye-treatment" class="card-inline-link">دليل جفاف العين | Dry eye guide</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%AC%D9%81%D8%A7%D9%81%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%7C%20Dry%20Eye" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2411,6 +2456,7 @@
                     <p class="card-desc-ar">الجلوكوما (المياه الزرقاء) مرض عيني خطير يُلقَّب بـ"سارق البصر الصامت" لأنه قد يتطور دون أعراض واضحة. الكشف المبكر من خلال فحص العيون الدوري ضروري للحفاظ على البصر. الدكتورة سارة أبو طوق في عيادة أوسارا بأبو نصير عمان تقدم تشخيص وعلاج الجلوكوما بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Glaucoma is a serious eye disease called the "silent thief of sight" as it can progress without obvious symptoms. Early detection through regular eye examinations is essential to preserve vision. Dr. Sara Abu Touq at OSara Clinics, Abu Nusair, Amman offers glaucoma diagnosis and treatment by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/glaucoma-treatment" class="card-inline-link">دليل الجلوكوما | Glaucoma guide</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D8%AC%D9%84%D9%88%D9%83%D9%88%D9%85%D8%A7%20%7C%20Glaucoma" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2431,6 +2477,7 @@
                     <p class="card-desc-ar">المياه البيضاء (الساد) تعتيم تدريجي في عدسة العين يسبب ضبابية في الرؤية وتزداد مع التقدم في العمر. الجراحة هي العلاج الوحيد الفعّال ونتائجها ممتازة. الدكتورة سارة أبو طوق في عيادة أوسارا بأبو نصير عمان تقدم تشخيص المياه البيضاء وتقييم الحالات بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Cataracts cause progressive clouding of the eye lens leading to blurry vision that worsens with age. Surgery is the only effective treatment with excellent outcomes. Dr. Sara Abu Touq at OSara Clinics, Abu Nusair, Amman offers cataract diagnosis and case evaluation by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/cataract-surgery" class="card-inline-link">دليل المياه البيضاء | Cataract guide</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1%20%7C%20Cataracts" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2451,6 +2498,7 @@
                     <p class="card-desc-ar">اعتلال الشبكية السكري من أخطر مضاعفات مرض السكري على العيون وقد يؤدي إلى فقدان البصر إذا لم يُعالج مبكراً. يُنصح كل مريض سكري بفحص دوري للشبكية. الدكتورة سارة أبو طوق في عيادة أوسارا بأبو نصير عمان تقدم متابعة حالات اعتلال الشبكية بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Diabetic retinopathy is one of the most serious diabetic complications affecting the eyes and can lead to vision loss if untreated. Every diabetic patient is advised to have regular retinal screenings. Dr. Sara Abu Touq at OSara Clinics, Abu Nusair, Amman offers diabetic retinopathy monitoring by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/diabetic-eye-exam-retinopathy" class="card-inline-link">دليل فحص العين للسكري | Diabetic eye care guide</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D9%8A%D8%A9%20%D9%84%D9%85%D8%B1%D8%B6%D9%89%20%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D9%8A%20%7C%20Diabetic%20Retinopathy" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2491,6 +2539,7 @@
                     <p class="card-desc-ar">الحول انحراف في محور العين يؤثر على التوافق البصري وقد يصيب الأطفال والبالغين. التشخيص المبكر خاصة عند الأطفال ضروري لتجنب ضعف البصر الدائم. الدكتورة سارة أبو طوق في عيادة أوسارا بأبو نصير عمان تقدم تقييم وعلاج الحول بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Strabismus is a misalignment of the eyes affecting visual coordination in both children and adults. Early diagnosis, especially in children, is essential to prevent permanent vision impairment. Dr. Sara Abu Touq at OSara Clinics, Abu Nusair, Amman offers strabismus evaluation and treatment by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/strabismus-treatment" class="card-inline-link">دليل الحول | Strabismus guide</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D8%AD%D9%88%D9%84%20%7C%20Strabismus" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2511,6 +2560,7 @@
                     <p class="card-desc-ar">صحة عيون الأطفال تؤثر مباشرة على نموهم وتحصيلهم الدراسي. الفحص المبكر للأطفال يكشف عن مشاكل الرؤية والحول وضعف البصر في وقت مبكر. الدكتورة سارة أبو طوق في عيادة أوسارا بأبو نصير عمان تقدم فحص وعلاج عيون الأطفال بالموعد المسبق.</p>
                     <div class="card-divider"></div>
                     <p class="card-desc-en en-text" lang="en" dir="ltr">Children's eye health directly impacts their development and academic performance. Early pediatric eye exams detect vision problems, strabismus, and amblyopia at a treatable stage. Dr. Sara Abu Touq at OSara Clinics, Abu Nusair, Amman offers pediatric eye care by prior appointment.</p>
+                    <p style="margin-bottom:16px;"><a href="/pediatric-ophthalmology" class="card-inline-link">دليل عيون الأطفال | Children’s eye care guide</a></p>
                     <div class="card-cta-wrapper">
                         <a href="https://wa.me/962778423361?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%B3%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%84%D9%81%D8%AD%D8%B5%20%D8%B9%D9%8A%D9%88%D9%86%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%7C%20Pediatric%20Eye%20Care" class="card-btn book-appointment" data-appointment data-specialty="ophthalmology" target="_blank" rel="noopener">
                             <span>📲 احجز موعدك | Book your appointment</span>
@@ -2735,6 +2785,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">
