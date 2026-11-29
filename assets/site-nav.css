@@ -196,3 +196,22 @@ body.osara-nav-open { overflow:hidden; touch-action:none; }
   .osara-global-header .osara-nav-scrim {display:block;position:fixed;inset:0;background:rgba(15,23,42,.42);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:1101;}
   .osara-global-header .osara-nav-scrim.active {opacity:1;pointer-events:auto;}
 }
+
+/* Readable controls and keyboard focus; preserve existing layout and brand backgrounds. */
+.btn-whatsapp, .btn-whatsapp:hover, .osara-contact-wa, .osara-contact-wa:hover,
+.wa, .wa:hover, .cta.book-appointment, .cta.book-appointment:hover, .whatsapp-float {
+  color:#073B20!important;
+}
+.btn-gold, .btn-gold:hover {color:#20180E;}
+.badge-gold, .osara-unified-nav-page .badge,
+.osara-unified-nav-page .kicker, .osara-unified-nav-page .hero .en,
+.osara-unified-nav-page .profile [lang=en] {color:#735832;}
+.card-badge-appointment {color:#92400E;}
+.en-text, .contact-action-title-en {color:#526277;}
+.footer .footer-desc {color:#CBD5E1;}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid #0D5C60;outline-offset:4px;
+  box-shadow:0 0 0 2px #fff;
+}
+.footer :where(a,button):focus-visible {outline-color:#F7F3EC;}
+#visit-details {scroll-margin-top:110px;}

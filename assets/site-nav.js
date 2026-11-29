@@ -15,17 +15,34 @@
     var scrim=document.querySelector('.osara-nav-scrim');
     if(!scrim){ scrim=document.createElement('div'); scrim.className='osara-nav-scrim'; scrim.setAttribute('aria-hidden','true'); header.appendChild(scrim); }
     var closeBtn=nav.querySelector('.osara-drawer-close');
-    function setOpen(open){
+    function isMobile(){return window.innerWidth<=(header.classList.contains('osara-global-header')?980:768);}
+    function setOpen(open,restoreFocus){
+      open=!!open&&isMobile();
       nav.classList.toggle('active',open); scrim.classList.toggle('active',open); document.body.classList.toggle('osara-nav-open',open);
       toggle.setAttribute('aria-expanded',open?'true':'false'); scrim.setAttribute('aria-hidden',open?'false':'true');
+      nav.inert=isMobile()&&!open;
+      if(open)closeBtn.focus();
+      else if(restoreFocus)toggle.focus();
     }
     toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-controls',nav.id||'main-nav');
-    toggle.addEventListener('click',function(){setOpen(!nav.classList.contains('active'));});
-    closeBtn.addEventListener('click',function(){setOpen(false);});
-    scrim.addEventListener('click',function(){setOpen(false);});
-    nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-    window.addEventListener('resize',function(){var breakpoint=header.classList.contains('osara-global-header')?980:768;if(window.innerWidth>breakpoint)setOpen(false);});
+    setOpen(false);
+    toggle.addEventListener('click',function(){setOpen(!nav.classList.contains('active'),true);});
+    closeBtn.addEventListener('click',function(){setOpen(false,true);});
+    scrim.addEventListener('click',function(){setOpen(false,true);});
+    nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false,true);});});
+    document.addEventListener('keydown',function(e){
+      if(!isMobile()||!nav.classList.contains('active'))return;
+      if(e.key==='Escape'){e.preventDefault();setOpen(false,true);return;}
+      if(e.key!=='Tab')return;
+      var items=Array.from(nav.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')).filter(function(el){return el.getClientRects().length>0;});
+      var first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&(document.activeElement===first||!nav.contains(document.activeElement))){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&(document.activeElement===last||!nav.contains(document.activeElement))){e.preventDefault();first.focus();}
+    });
+    window.addEventListener('resize',function(){
+      if(!isMobile())setOpen(false);
+      else nav.inert=!nav.classList.contains('active');
+    });
     // Preserve the existing homepage initialization: clear initial active
     // links, then let the homepage's own scroll handler highlight sections.
     if (!header.classList.contains('osara-global-header')) {
