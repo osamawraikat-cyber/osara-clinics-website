@@ -16,6 +16,11 @@
       if (payload[key] === undefined || payload[key] === '') delete payload[key];
     });
 
+    var href = anchor.getAttribute('href') || '';
+    if (/^https:\/\/wa\.me\//i.test(href)) payload.contact_method = 'whatsapp';
+    else if (/^tel:/i.test(href)) payload.contact_method = 'phone';
+    else if (/maps\.app\.goo\.gl|google\.com\/maps|goo\.gl\/maps/i.test(href)) payload.contact_method = 'maps';
+
     return payload;
   }
 
@@ -39,6 +44,8 @@
     if (anchor.matches('[data-appointment], .appointment-link, .book-appointment')) return 'appointment_click';
     if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp.com/') !== -1) return 'whatsapp_click';
     if (href.indexOf('tel:') === 0) return 'phone_click';
+    // A listing view does not establish that a visitor requested directions.
+    if (href.indexOf('google.com/maps?cid=') !== -1) return 'profile_click';
     if (href.indexOf('google.com/maps') !== -1 || href.indexOf('maps.app.goo.gl') !== -1 || href.indexOf('goo.gl/maps') !== -1) return 'directions_click';
     return null;
   }
