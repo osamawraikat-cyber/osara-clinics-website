@@ -56,7 +56,7 @@
         '/ophthalmology','/cataract-surgery','/glaucoma-treatment',
         '/diabetic-eye-exam-retinopathy','/dry-eye-treatment',
         '/pediatric-ophthalmology','/pterygium-treatment-surgery',
-        '/strabismus-treatment','/vision-testing-refraction'
+        '/strabismus-treatment','/vision-testing-refraction','/chalazion-eyelid-cyst','/red-eye-evaluation'
       ];
       var current='/dermatology';
       if (path==='/skincare') current='/skincare';
