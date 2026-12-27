@@ -57,7 +57,7 @@
         '/diabetic-eye-exam-retinopathy','/dry-eye-treatment',
         '/pediatric-ophthalmology','/pterygium-treatment-surgery',
         '/strabismus-treatment','/vision-testing-refraction',
-        '/chalazion','/blepharitis','/contact-lens-assessment','/dilated-eye-exam'
+        '/chalazion','/blepharitis','/contact-lens-assessment','/dilated-eye-exam','/red-eye-evaluation'
       ];
       var current='/dermatology';
       if (path==='/skincare') current='/skincare';
